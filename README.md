@@ -70,7 +70,7 @@ Base URL: `http://localhost:4000/api`
 
 | Part                  | Time |
 | --------------------- | ---- |
-| Backend               | TBD  |
+| Backend               | 40m  |
 | Frontend              | TBD  |
 | Styling               | TBD  |
 | Testing and Debugging | TBD  |
