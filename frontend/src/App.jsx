@@ -7,6 +7,10 @@ import {
   deleteTask,
   toggleTask,
 } from "./services/taskService.js";
+import TaskForm from "./components/TaskForm.jsx";
+import TaskFilter from "./components/TaskFilter.jsx";
+import TaskList from "./components/TaskList.jsx";
+import "./styles/App.css";
 
 export default function App() {
   // ### STATES
@@ -79,29 +83,6 @@ export default function App() {
       setError(err.message);
     }
   };
-  // Form Functions
-  const getFormTask = (form) => {
-    const formData = new FormData(form);
-    return {
-      title: formData.get("title"),
-      description: formData.get("description"),
-      priority: formData.get("priority"),
-    };
-  };
-
-  const handleAddSubmit = async (e) => {
-    e.preventDefault();
-    const form = e.target;
-    await handleAdd(getFormTask(form));
-    form.reset();
-  };
-
-  // #### FUTURE DIALOG
-  const handleEditSubmit = async (e) => {
-    e.preventDefault();
-    await handleUpdate(editingTask.id, getFormTask(e.target));
-  };
-
   // ### Open close
   const handleEdit = (task) => setEditingTask(task);
   const handleCancelEdit = () => setEditingTask(null);
@@ -114,79 +95,43 @@ export default function App() {
   });
 
   return (
-    <div>
+    <div className="app container">
       {/* ### MAIN APP NAME ###*/}
       <h1>Task Manager</h1>
 
       {/* #### TaskForm (add) #### */}
-      <form onSubmit={handleAddSubmit}>
-        <input type="text" name="title" placeholder="Title" />
-        <textarea name="description" placeholder="Description" />
-        <select name="priority" defaultValue="medium">
-          <option value="low">Low</option>
-          <option value="medium">Medium</option>
-          <option value="high">High</option>
-        </select>
-        <button type="submit">Add Task</button>
-      </form>
+      <TaskForm onSubmit={handleAdd} />
 
       {/* #### Error message ##### */}
       {error && <p>{error}</p>}
 
-      {/* ### TaskFilter : All / Completed / Pending buttons, active one highlighted ### */}
-      <div>
-        <button onClick={() => setFilter("all")}>All</button>
-        <button onClick={() => setFilter("completed")}>Completed</button>
-        <button onClick={() => setFilter("pending")}>Pending</button>
-        <span> Showing: {filter}</span>
-      </div>
+      {/* ### TaskFilter ### */}
+      <TaskFilter filter={filter} onChange={setFilter} />
 
-      {/* ### Loading text: show "Loading..." while loading is true #####*/}
+      {/* ### Loading text ### */}
       {loading && <p>Loading...</p>}
 
-      {/* #### TaskList here: endless carousel with filteredTasks #####*/}
-      {!loading && filteredTasks.length === 0 && <p>No tasks</p>}
-      {/* #### FUTURE CAROUSEL */}
-      <div>
-        {filteredTasks.map((task) => (
-          <div key={task.id}>
-            <h3>
-              {task.title} ({task.priority})
-            </h3>
-            <p>{task.description}</p>
-            <small>
-              Created: {new Date(task.createdAt).toLocaleDateString()}
-            </small>
-            <label>
-              <input
-                type="checkbox"
-                checked={task.completed}
-                onChange={() => handleToggle(task.id)}
-              />
-              Completed
-            </label>
-            <button onClick={() => handleEdit(task)}>Edit</button>
-            <button onClick={() => handleDelete(task.id)}>Delete</button>
-          </div>
-        ))}
-      </div>
+      {/* ### TaskList: endless carousel ### */}
+      {!loading && (
+        <TaskList
+          tasks={filteredTasks}
+          onToggle={handleToggle}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+        />
+      )}
 
-      {/* #### I will decide edit modal ###*/}
+      {/* ### Edit task ### */}
       {editingTask && (
-        <form key={editingTask.id} onSubmit={handleEditSubmit}>
+        <div>
           <h3>Edit task</h3>
-          <input type="text" name="title" defaultValue={editingTask.title} />
-          <textarea name="description" defaultValue={editingTask.description} />
-          <select name="priority" defaultValue={editingTask.priority}>
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-          </select>
-          <button type="submit">Save</button>
-          <button type="button" onClick={handleCancelEdit}>
-            Cancel
-          </button>
-        </form>
+          <TaskForm
+            key={editingTask.id}
+            task={editingTask}
+            onSubmit={(data) => handleUpdate(editingTask.id, data)}
+            onCancel={handleCancelEdit}
+          />
+        </div>
       )}
     </div>
   );

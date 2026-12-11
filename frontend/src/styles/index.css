@@ -4,3 +4,97 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+/* Inter font, local file in public/fonts (weights 400-700 in one file) */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Colors from shadcn/ui palette (zinc + status colors), HSL */
+:root {
+  /* Base */
+  --color-bg: hsl(0 0% 100%);
+  --color-surface: hsl(240 4.8% 95.9%);
+  --color-border: hsl(240 5.9% 90%);
+  --color-text: hsl(240 10% 3.9%);
+  --color-muted: hsl(240 3.8% 46.1%);
+  --color-primary: hsl(240 5.9% 10%);
+
+  /* Priority */
+  --color-high: hsl(0 84.2% 60.2%);
+  --color-medium: hsl(24.6 95% 53.1%);
+  --color-low: hsl(142.1 70.6% 45.3%);
+
+  /* Font */
+  --font-main: "Inter", system-ui, sans-serif;
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.25rem; /* 20px */
+  --text-xl: 2rem; /* 32px */
+
+  /* Spacing */
+  --space-xs: 0.25rem; /* 4px */
+  --space-sm: 0.5rem; /* 8px */
+  --space-md: 1rem; /* 16px */
+  --space-lg: 1.5rem; /* 24px */
+  --space-xl: 2rem; /* 32px */
+
+  /* Shapes */
+  --radius: 0.5rem; /* 8px */
+  --shadow: 0 1px 3px hsl(240 10% 3.9% / 0.1);
+  --transition: 0.2s ease;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+}
+
+/* Centers page with container*/
+.container {
+  width: 100%;
+  max-width: 62.5rem; /* 1000px */
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* Utility classes */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-sm {
+  gap: var(--space-sm);
+}
+
+.gap-md {
+  gap: var(--space-md);
+}
+
+.text-sm {
+  font-size: var(--text-sm);
+}
+
+.text-muted {
+  color: var(--color-muted);
+}

@@ -71,6 +71,6 @@ Base URL: `http://localhost:4000/api`
 | Part                  | Time |
 | --------------------- | ---- |
 | Backend               | 40m  |
-| Frontend              | TBD  |
+| Frontend              | 1h 20m |
 | Styling               | TBD  |
 | Testing and Debugging | TBD  |
