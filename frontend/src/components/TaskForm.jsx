@@ -1,4 +1,5 @@
 import "../styles/TaskForm.css";
+import Button from "./ui/Button.jsx";
 
 const TaskForm = ({ task, onSubmit, onCancel }) => {
   const handleSubmit = async (e) => {
@@ -32,11 +33,11 @@ const TaskForm = ({ task, onSubmit, onCancel }) => {
         <option value="medium">Medium</option>
         <option value="high">High</option>
       </select>
-      <button type="submit">{task ? "Save" : "Add Task"}</button>
+      <Button type="submit">{task ? "Save" : "Add Task"}</Button>
       {onCancel && (
-        <button type="button" onClick={onCancel}>
+        <Button variant="secondary" onClick={onCancel}>
           Cancel
-        </button>
+        </Button>
       )}
     </form>
   );

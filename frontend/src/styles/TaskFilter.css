@@ -1,0 +1,11 @@
+.task-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.task-filter span {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}

@@ -1,0 +1,17 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+
+.app h1 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+/* Error message from backend */
+.app > p {
+  color: var(--color-high);
+}

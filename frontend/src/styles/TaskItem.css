@@ -1,1 +1,65 @@
+.task-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
 
+.task-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px hsl(240 10% 3.9% / 0.12);
+}
+
+/* Priority colo left border */
+.task-item.priority-high {
+  border-left-color: var(--color-high);
+}
+
+.task-item.priority-medium {
+  border-left-color: var(--color-medium);
+}
+
+.task-item.priority-low {
+  border-left-color: var(--color-low);
+}
+
+.task-item h3 {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.task-item p {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.task-item small {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.task-item label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.task-item.completed h3 {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+/* Edit / Delete in one row, at the bottom of the card */
+.task-item-buttons {
+  margin-top: auto;
+}

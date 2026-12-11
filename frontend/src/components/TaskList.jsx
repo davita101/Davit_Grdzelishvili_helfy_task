@@ -6,17 +6,46 @@ const TaskList = ({ tasks, onToggle, onEdit, onDelete }) => {
     return <p>No tasks</p>;
   }
 
-  return (
-    <div className="task-list">
-      {tasks.map((task) => (
+  if (tasks.length === 1) {
+    return (
+      <div className="task-list-single">
         <TaskItem
-          key={task.id}
-          task={task}
+          task={tasks[0]}
           onToggle={onToggle}
           onEdit={onEdit}
           onDelete={onDelete}
         />
-      ))}
+      </div>
+    );
+  }
+
+  let cards = [...tasks];
+  while (cards.length < 6) {
+    cards = [...cards, ...tasks];
+  }
+
+  const allCards = [...cards, ...cards];
+
+  //## ~4 seconds per card
+  const duration = cards.length * 4;
+
+  return (
+    <div className="carousel">
+      <div
+        className="carousel-track"
+        style={{ animationDuration: `${duration}s` }}
+      >
+        {allCards.map((task, index) => (
+          <div className="carousel-slide" key={index}>
+            <TaskItem
+              task={task}
+              onToggle={onToggle}
+              onEdit={onEdit}
+              onDelete={onDelete}
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

@@ -1,0 +1,57 @@
+.carousel {
+  width: 100%;
+  overflow: hidden;
+  padding: var(--space-sm) 0;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation-name: carousel-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Stop on hover pause animation */
+.carousel:hover .carousel-track {
+  animation-play-state: paused;
+}
+
+.carousel-slide {
+  flex-shrink: 0;
+  width: 16.25rem;
+  margin-right: var(--space-md);
+}
+
+.carousel-slide .task-item {
+  height: 100%;
+}
+
+/* animation */
+@keyframes carousel-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.task-list-single {
+  width: 16.25rem;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .carousel-slide,
+  .task-list-single {
+    width: 13.75rem;
+  }
+}

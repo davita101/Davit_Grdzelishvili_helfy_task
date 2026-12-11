@@ -10,6 +10,9 @@ import {
 import TaskForm from "./components/TaskForm.jsx";
 import TaskFilter from "./components/TaskFilter.jsx";
 import TaskList from "./components/TaskList.jsx";
+import Dialog from "./components/ui/Dialog.jsx";
+import Button from "./components/ui/Button.jsx";
+import ThemeToggle from "./components/ui/ThemeToggle.jsx";
 import "./styles/App.css";
 
 export default function App() {
@@ -19,6 +22,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("all");
   const [editingTask, setEditingTask] = useState(null);
+  const [deleteId, setDeleteId] = useState(null);
 
   // ### Load tasks from backend
   useEffect(() => {
@@ -60,9 +64,10 @@ export default function App() {
     }
   };
 
-  const handleDelete = async (id) => {
-    if (!window.confirm("Delete this task?")) return;
-
+  // Runs after user confirms in the delete dialog
+  const handleDelete = async () => {
+    const id = deleteId;
+    setDeleteId(null); // close dialog
     setError("");
     try {
       await deleteTask(id);
@@ -97,7 +102,10 @@ export default function App() {
   return (
     <div className="app container">
       {/* ### MAIN APP NAME ###*/}
-      <h1>Task Manager</h1>
+      <header className="flex justify-between items-center">
+        <h1>Task Manager</h1>
+        <ThemeToggle />
+      </header>
 
       {/* #### TaskForm (add) #### */}
       <TaskForm onSubmit={handleAdd} />
@@ -117,21 +125,35 @@ export default function App() {
           tasks={filteredTasks}
           onToggle={handleToggle}
           onEdit={handleEdit}
-          onDelete={handleDelete}
+          onDelete={setDeleteId}
         />
       )}
 
       {/* ### Edit task ### */}
       {editingTask && (
-        <div>
-          <h3>Edit task</h3>
+        <Dialog title="Edit task" onClose={handleCancelEdit}>
           <TaskForm
             key={editingTask.id}
             task={editingTask}
             onSubmit={(data) => handleUpdate(editingTask.id, data)}
             onCancel={handleCancelEdit}
           />
-        </div>
+        </Dialog>
+      )}
+
+      {/* ### Delete confirm ### */}
+      {deleteId && (
+        <Dialog title="Delete task?" onClose={() => setDeleteId(null)}>
+          <p>This task will be deleted.</p>
+          <div className="dialog-buttons">
+            <Button variant="secondary" onClick={() => setDeleteId(null)}>
+              Cancel
+            </Button>
+            <Button variant="danger" onClick={handleDelete}>
+              Delete
+            </Button>
+          </div>
+        </Dialog>
       )}
     </div>
   );

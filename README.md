@@ -61,16 +61,24 @@ Base URL: `http://localhost:4000/api`
 
 ## Assumptions and Design Decisions
 
-- Data is kept in an array in memory, no database.
-- IDs are auto-incremented numbers.
-- Carousel is built without any carousel library.
-- Plain CSS only.
+- Tasks are stored in an array, ids go up by 1.
+- I used Vite, not CRA . `npm start` runs it on port 3000.
+- State and API calls are in `App`, other components get them as props.
+- Filter works on the frontend, backend returns all tasks.
+- Carousel: no library. The list is rendered twice in a row and moved with CSS `transform`. When the first half passes, the animation starts again, so it looks endless. Hover pauses it, so you can click buttons. With 1 task there is no animation.
+- Edit and delete use a dialog.
+- Plain CSS, variables are in `index.css`.
+- Dark mode (bonus): header button toggles `dark` class on `<html>`.
+
+## AI Usage
+
+I used an AI assistant (Claude) for planning, explanations and help with writing parts of the code. I reviewed and tested the code myself.
 
 ## Time Spent
 
-| Part                  | Time |
-| --------------------- | ---- |
-| Backend               | 40m  |
+| Part                  | Time   |
+| --------------------- | ------ |
+| Backend               | 40m    |
 | Frontend              | 1h 20m |
-| Styling               | TBD  |
-| Testing and Debugging | TBD  |
+| Styling               | 25m    |
+| Testing and Debugging | 15m    |
