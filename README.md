@@ -41,8 +41,8 @@ Base URL: `http://localhost:4000/api`
 | GET    | `/api/tasks`            | Get all tasks            | 200           |
 | POST   | `/api/tasks`            | Create a new task        | 201, 400      |
 | PUT    | `/api/tasks/:id`        | Update a task            | 200, 400, 404 |
-| DELETE | `/api/tasks/:id`        | Delete a task            | 204, 404      |
-| PATCH  | `/api/tasks/:id/toggle` | Toggle completion status | 200, 404      |
+| DELETE | `/api/tasks/:id`        | Delete a task            | 204, 400, 404 |
+| PATCH  | `/api/tasks/:id/toggle` | Toggle completion status | 200, 400, 404 |
 
 ### Request Body (POST / PUT)
 
